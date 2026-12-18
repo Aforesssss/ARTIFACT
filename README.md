@@ -1,6 +1,10 @@
 # ARTIFACT
 
+**English** · [Русский](README.ru.md) · [Live Web Demo](https://aforesssss.github.io/demos/artifact/index.html) · [Download Windows x64](https://github.com/Aforesssss/ARTIFACT/releases/latest)
+
 A private, local-first desktop gallery and AI art organizer for images you already own. Connect your folders, browse a fast virtualized contact sheet, search by tags or semantic meaning (CLIP), organize characters, find visual duplicates, and build smart collections — all locally on Windows.
+
+![ARTIFACT Gallery Preview](docs/preview.webp)
 
 **Bilingual UI (English & Russian):** ARTIFACT automatically matches your system language and includes an instant **EN / RU** switcher in the top-right bar and in Settings.
 
@@ -16,9 +20,9 @@ A private, local-first desktop gallery and AI art organizer for images you alrea
 
 ## Windows Portable (x64)
 
-1. Download `ARTIFACT-v0.1.0-win-x64-portable.zip` and `SHA256SUMS.txt` from the same release. Compare the ZIP's SHA-256 with the published value before extracting.
+1. Download `ARTIFACT-v0.1.0-win-x64-portable.zip` and `SHA256SUMS.txt` from the [Releases](https://github.com/Aforesssss/ARTIFACT/releases/latest) page. Compare the ZIP's SHA-256 with the published value before extracting.
 2. Extract **the whole folder**. Start `ARTIFACT.exe` from inside it. The executable needs its sibling files. No installer is required.
-3. On the first screen choose **Add folder** (**Добавить папку**) to index a folder, **Try demo** (**Попробовать демо**) to preview three built-in geometric studies, or **Guide** (**Гайд**) for a quick tour. The demo never enters your library.
+3. On the first screen choose **Add folder** to index a folder, **Try demo** to preview three built-in geometric studies, or **Guide** for a quick tour. The demo never enters your library.
 
 > **Note:** “Portable” describes the program files, not a removable user database. ARTIFACT creates a separate **ARTIFACT-Public** profile under the current Windows user's application data. The executable is currently unsigned, so Windows SmartScreen may show a warning on first launch.
 
@@ -53,8 +57,6 @@ This creates a versioned folder, ZIP archive, and `SHA256SUMS.txt` under `out/` 
 
 ARTIFACT's own code is licensed under [MIT](LICENSE). Third-party software, the Electron runtime, and optional model weights retain their respective licenses; see [Third-party notices](THIRD_PARTY_NOTICES.md). The three demo studies are dedicated to [CC0 1.0](public/assets/NOTICE.txt).
 
-## По-русски
+---
 
-ARTIFACT — локальная галерея и органайзер артов для Windows с интерфейсом на **русском и английском языках** (мгновенное переключение `RU / EN` в правом верхнем углу и в Настройках).
-
-Распакуйте весь ZIP и запустите `ARTIFACT.exe`. «Добавить папку» подключает коллекцию, не перемещая оригиналы. «Попробовать демо» открывает три этюда без записи в библиотеку. В правом верхнем углу находятся **«Гайд»** и **«Меню»** (настройки, импорт, скачивание локальных AI-моделей WD + CLIP, поиск по смыслу, дубликаты и разбор артов). Миниатюры и база остаются на компьютере; метка Private не шифрует файлы; приём с телефона и загрузка AI-моделей по умолчанию выключены.
+Created by **Afores** ([@Aforesssss](https://github.com/Aforesssss)) · [Portfolio](https://aforesssss.github.io/demos/)
