@@ -1,0 +1,3 @@
+import {sha256} from '@noble/hashes/sha2.js';
+export async function hashBlob(file,progress=()=>{}){const hash=sha256.create(),chunk=4*1024*1024;for(let offset=0;offset<file.size;offset+=chunk){hash.update(new Uint8Array(await file.slice(offset,offset+chunk).arrayBuffer()));progress(Math.min(file.size,offset+chunk));}return Array.from(hash.digest(),byte=>byte.toString(16).padStart(2,'0')).join('');}
+if(typeof self!=='undefined')self.onmessage=async event=>{try{const hash=await hashBlob(event.data.file,bytes=>self.postMessage({bytes}));self.postMessage({hash});}catch(error){self.postMessage({error:error.message});}};

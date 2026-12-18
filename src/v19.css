@@ -1,0 +1,25 @@
+/* Approved forest + mist: static background, restrained glass surfaces. */
+.desktop-shell{--glass-surface:linear-gradient(140deg,#26345361,#101b3273);--glass-edge:#aab8e53d;background:#080f20}
+.desktop-shell::before{opacity:.64;filter:brightness(.68) saturate(.78);background-position:center;background-size:cover}
+.desktop-shell .sidebar{background:linear-gradient(180deg,#18233a4d,#0c152a66);backdrop-filter:blur(16px);border-color:var(--glass-edge);box-shadow:inset -1px 0 #d5deff08}
+.desktop-shell .inspector,.native-shell .inspector{background:var(--glass-surface);backdrop-filter:blur(14px) saturate(1.08);border:1px solid var(--glass-edge);box-shadow:inset 0 1px #dae3ff12,0 12px 28px #03081740}
+.desktop-shell .universal-search .search-box,.desktop-shell .discover-toolbar{background:var(--glass-surface);backdrop-filter:blur(14px);border-color:var(--glass-edge);box-shadow:inset 0 1px #dae3ff12}
+.desktop-shell .inspector-tabs{background:#111b3030;border-color:#b8c6ef1d}
+.desktop-shell .selected-dock{background:#18233c80;border-color:var(--glass-edge);backdrop-filter:blur(12px)}
+.studio-viewer{isolation:isolate;background:#080f20;padding:12px;gap:12px;grid-template-columns:60px minmax(0,1fr) 292px;grid-template-rows:54px minmax(0,1fr) 88px}
+.studio-viewer.info-hidden{grid-template-columns:60px minmax(0,1fr)}
+.studio-viewer::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--app-background);background-size:cover;background-position:center;opacity:.64;filter:brightness(.68) saturate(.78)}
+.studio-viewer .viewer-toolbar,.studio-viewer .viewer-info,.studio-viewer .viewer-rail,.studio-viewer .viewer-bottom{background:var(--glass-surface);backdrop-filter:blur(14px) saturate(1.08);border:1px solid var(--glass-edge);border-radius:14px;box-shadow:inset 0 1px #dae3ff14,0 12px 28px #03081740}
+.studio-viewer .viewer-rail{padding:16px 8px;gap:14px}
+.studio-viewer .viewer-toolbar{padding:6px 12px;gap:8px}
+.studio-viewer .viewer-toolbar button,.studio-viewer .viewer-bottom>button{background:#26345447;border-color:#b4c1e530;border-radius:9px}
+.studio-viewer .viewer-canvas{background:#080f202e;border:1px solid #aab8e520;border-radius:14px;box-shadow:inset 0 1px #dae3ff08}
+.studio-viewer .viewer-image-stage img{border-radius:8px;box-shadow:0 12px 28px #03081770}
+.studio-viewer .viewer-info{grid-row:2;overflow:hidden}
+.studio-viewer .viewer-info-heading{border-color:#b8c6ef1d}
+.studio-viewer .viewer-bottom{grid-column:2/-1;padding:7px 12px}
+.studio-viewer .viewer-filmstrip button{border-color:#abb9e13d;border-radius:8px;background:#101a2c70}
+.studio-viewer .viewer-filmstrip button[aria-current=true]{outline-color:#a493eb;box-shadow:0 0 12px #8c76d936}
+@media (prefers-reduced-transparency:reduce){.desktop-shell .sidebar,.desktop-shell .inspector,.native-shell .inspector,.desktop-shell .universal-search .search-box,.desktop-shell .discover-toolbar,.studio-viewer .viewer-toolbar,.studio-viewer .viewer-info,.studio-viewer .viewer-rail,.studio-viewer .viewer-bottom{background:#152039;backdrop-filter:none}}
+@supports not (backdrop-filter:blur(1px)){.desktop-shell .inspector,.native-shell .inspector,.studio-viewer .viewer-info{background:#152039}}
+

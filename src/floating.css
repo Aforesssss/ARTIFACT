@@ -1,0 +1,49 @@
+.desktop-shell.floating{background:#100f16;font-family:"Segoe UI Variable","Segoe UI",sans-serif}
+.floating::before,.floating .sidebar,.floating .gallery-count{display:none}
+.desktop-shell.floating .app-layout{height:100%;padding:0;gap:0;grid-template-columns:minmax(0,1fr) clamp(285px,24vw,355px)}
+.desktop-shell.floating .app-layout.panel-hidden{grid-template-columns:minmax(0,1fr)}
+.floating .library-area{position:relative;padding:0;gap:0;isolation:isolate}
+.floating .inspector{margin:48px 6px 6px}
+.floating .library-area>.gallery-scroll{padding:0 0 90px;scrollbar-width:none;scroll-padding:75px 0 95px}
+.floating .library-area>.gallery-scroll .art-card{border:0;border-radius:9px}
+.floating .library-area>.gallery-scroll .art-card.selected{outline:2px solid #bcabff;outline-offset:-2px;box-shadow:0 0 9px #996cff99}
+.floating .art-card .card-favorite:not(:hover){opacity:0}
+.floating .art-card:is(:hover,:focus-within,.selected) .card-favorite,.floating .card-favorite:has(.tabler-icon-heart-filled){opacity:1}
+.floating .window-top{position:absolute;inset:0 0 auto;z-index:11;background:transparent;pointer-events:none}
+.floating .window-top button{pointer-events:auto;background:#111119ab;width:34px;height:28px}
+.floating .window-top .tools-toggle{border-radius:0 0 0 12px}
+.floating .window-top .window-drag{pointer-events:auto;flex:none;width:18%;height:28px}
+.floating .window-top .window-drag+button{margin-left:auto}
+.floating .library-area>.notice{position:absolute;top:68px;left:50%;transform:translateX(-50%);max-width:90%;width:max-content;z-index:7;background:#191824eb}
+.floating .topbar,.floating .float-nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;width:max-content;transition:opacity .2s,translate .2s}
+.floating .topbar{top:13px;height:auto;padding:0;gap:10px;z-index:8;background:none;margin:0}
+.floating .topbar .universal-search{width:clamp(210px,26vw,450px);flex:none;margin:0}
+.floating .topbar .universal-search .search-box,.floating .topbar button.panel-toggle{
+ height:44px;display:flex;align-items:center;gap:10px;padding:0 17px;border-radius:30px;background:#1a1928c9;backdrop-filter:blur(16px);
+ border:1px solid #ffffff47;box-shadow:0 4px 14px #0004,inset 0 1px #fff2;color:white;font:500 14px "Segoe UI"}
+.floating .topbar .search-box input{font:400 15px "Segoe UI";min-width:0;color:white}
+.floating .topbar .search-box input::placeholder{color:#f3f2fb}
+.floating .topbar button.panel-toggle{width:auto;flex:none}
+.floating .topbar .search-box:focus-within{border-color:#bbaafa}
+.floating .float-nav{bottom:17px;max-width:calc(100% - 24px);z-index:6;background:#17151bf2;border:1px solid #ffffff24;box-shadow:0 5px 22px #0005;border-radius:40px;padding:6px;gap:3px}
+.floating .float-nav button{display:flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;background:none;border:0;border-radius:28px;height:44px;padding:0 clamp(11px,1.55vw,32px);font:500 14px "Segoe UI";color:white}
+.floating .float-nav button:hover,.floating .topbar button.panel-toggle:hover{background:#393744}
+.floating .float-nav button[aria-current]{background:linear-gradient(110deg,#493e80,#332d47)}
+.floating .float-nav small{font-size:13px;color:#ddd8ed}
+.floating.quiet .float-nav:not(:focus-within):not(:hover),.floating.quiet .topbar:not(:focus-within):not(:hover){opacity:0;pointer-events:none;translate:0 12px}
+.floating.quiet .topbar:not(:focus-within):not(:hover){translate:0 -12px}
+.floating:not(.tools-open):not(.batch-open) .gallery-toolbar,.floating:not(.tools-open) .selection-dock{display:none}
+.floating .gallery-toolbar,.floating .selection-dock{position:absolute;z-index:9;right:10px;top:64px;width:min(620px,96%);background:#191822fa;border:1px solid #ffffff32;border-radius:16px;padding:12px;box-shadow:0 10px 24px #0006}
+.floating .selection-dock{top:auto;bottom:90px}
+.floating .float-extra{display:flex;gap:6px;flex-wrap:wrap;width:100%;align-items:center;font-size:13px}
+.floating .float-extra label{display:flex;align-items:center;gap:6px}
+.floating .library-area:has(>.active-filter-bar,>.intake-selection,>.clip-search-status){padding-top:66px}
+.floating .library-area{container-type:inline-size}
+@container (max-width:960px){
+ .floating .float-nav button{font-size:12px;padding:0 9px;gap:5px}
+ .floating .float-nav small{display:none}
+}
+@container (max-width:760px){
+ .floating .float-nav button{flex-direction:column;gap:2px;font-size:11px;padding:0 8px}
+}
+@media(prefers-reduced-motion:reduce){.floating .topbar,.floating .float-nav{transition:none}}

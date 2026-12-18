@@ -1,0 +1,2 @@
+export const MAX_POSITIVE_EXAMPLES=200;
+export const MAX_NEGATIVE_EXAMPLES=2000;

@@ -1,0 +1,109 @@
+/* Compact, contextual controls. Native popovers escape scroll clipping. */
+.floating .discover-options-button{anchor-name:--discover-trigger}
+.floating #discover-options:not(:popover-open){display:none}
+.floating #discover-options:popover-open{
+ position:fixed;inset:auto;top:calc(anchor(bottom) + 10px);right:max(12px,anchor(right));
+ position-anchor:--discover-trigger;margin:0;width:min(365px,94vw);max-height:calc(100vh - anchor(bottom) - 26px);
+ display:grid;gap:12px;padding:17px 18px 12px;overflow:auto;overscroll-behavior:contain;
+ border:1px solid #ffffff24;background:linear-gradient(145deg,#222431,#15161f 70%);
+ color:#f4f4fa;border-radius:22px;box-shadow:0 20px 70px #0009,0 3px 14px #0004;
+ font:14px "Segoe UI",sans-serif
+}
+.floating #discover-options header{display:flex;align-items:center;justify-content:space-between;margin:0;padding:0}
+.floating #discover-options strong{font-size:17px;font-weight:600}
+.floating #discover-options header>button:last-child,.floating .steps28 button{
+ display:grid;place-items:center;background:#ffffff0b;border:0;border-radius:50%;width:30px;height:30px;padding:0
+}
+.floating :is(.steps28,.switch28,.segments28,.row28,.pick28,.back28,.people28,.prep28) button,.floating :is(.switch28,.row28,.back28){cursor:pointer;font:500 14px "Segoe UI";color:var(--ink27)}
+.floating :is(.steps28,.switch28,.row28,.back28,.pick28,#discover-options header) svg{width:18px;height:18px;flex-shrink:0;stroke-width:1.75}
+.floating .steps28,.floating .steps28>div,.floating button.switch28{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+.floating .steps28>div{border-radius:24px;padding:3px;background:#0f1018}
+.floating .steps28 output{min-width:30px;text-align:center;font-variant-numeric:tabular-nums;color:#d4cbff}
+.floating .steps28 button:disabled{opacity:.35}
+.floating .steps28 button:enabled:hover,.floating #discover-options header>button:last-child:hover{background:#494166}
+.floating button.switch28{width:100%;text-align:left;background:none;border:0;min-height:32px;padding:4px 0}
+.floating .switch28 i{width:36px;height:22px;border-radius:20px;flex:none;background:#434553;padding:3px}
+.floating .switch28 i:before{content:'';display:block;width:16px;height:16px;border-radius:50%;background:#faf9ff}
+.floating .switch28[aria-checked=true] i{background:#8973d9}
+.floating .switch28[aria-checked=true] i:before{margin-left:auto}
+.floating .segments28{display:flex;align-items:stretch;gap:3px;padding:4px;background:#0f1018;border:1px solid #ffffff10;border-radius:19px;flex-wrap:wrap}
+.floating .segments28 button,.floating .profile-studio .segments28 button{flex:1 0 auto;padding:7px 10px;justify-content:center;min-height:31px;background:transparent;border:0;border-radius:16px;color:#b8bacd;font-size:13px}
+.floating .segments28 button[aria-pressed=true],.floating .profile-studio .segments28 button[aria-pressed=true],.floating .people28 button[aria-pressed=true]{background:#44396b;color:#faf8ff}
+.floating .hub28 button.row28,.floating #discover-options button.row28,.floating button.back28{
+ display:flex;gap:11px;width:100%;align-items:center;text-align:left;background:transparent;border:none;
+ border-radius:12px;min-height:48px;padding:9px 10px;font-size:14px
+}
+.floating .row28 span{white-space:nowrap;flex-shrink:0}
+.floating .row28 small{margin-left:auto;color:#bdb9d3;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-size:12px}
+.floating .row28 svg:first-child,.floating .back28 svg{color:#baa7ff}
+.floating .row28 svg:last-child{width:15px;color:#888ba0}
+.floating .hub28 button.row28:hover,.floating #discover-options button.row28:hover,.floating button.back28:hover,.floating .segments28 button:hover,.floating .people28 button:hover{background:#ffffff10}
+.floating #discover-options button.row28{border-top:1px solid var(--line27);border-radius:0;padding-inline:0;min-height:40px}
+.floating .prep28,.floating .pick28{display:grid;gap:6px;min-width:0}
+.floating :is(.pick28,.prep28) button,.floating .profile-studio .pick28 button{
+ display:flex;justify-content:space-between;align-items:center;gap:8px;background:#ffffff06;border:1px solid transparent;
+ border-radius:12px;min-height:42px;padding:10px 12px;text-align:left;overflow-wrap:anywhere
+}
+.floating .pick28 button[aria-pressed=true],.floating .profile-studio .pick28 button[aria-pressed=true]{background:#b19aff17;border-color:#ad94ff63;color:#ded6ff}
+.floating .pick28 button:hover,.floating .prep28 button:enabled:hover{background:#ffffff12}
+.floating .inspector .hub28{padding:10px 14px 22px}
+.floating .hub28 .back28{padding:6px;margin-bottom:12px;min-height:38px;font-size:16px;font-weight:600}
+.floating .inspector .hub28>.save-smart{width:100%;margin-top:16px;border-radius:22px;padding:12px;background:#322e4b}
+.floating .hub28>input:not([type=checkbox]){width:100%;height:39px;margin-bottom:12px;padding:0 12px;border:1px solid var(--line27);border-radius:12px}
+.floating .hub28 .inspector-rating{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap}
+.floating .hub28 .inspector-rating h3{margin:0}
+.floating .hub28 .inspector-stars{width:auto}
+.floating .hub28 .info-section .steps28{margin-top:15px}
+.floating .hub28 .info-section,.floating .hub28>section{min-width:0}
+.floating .inspector .artwork-info .info-preview{height:clamp(125px,25vh,300px)}
+.floating .inspector .artwork-info header h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.floating .people28{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.floating .people28 input:not([type=checkbox]){border-radius:22px;background:#20212d;min-height:38px;padding:0 14px;width:190px}
+.floating .people28>div{display:flex;align-items:center;gap:6px;overflow-x:auto;flex:1 1 235px;scrollbar-width:thin;padding-bottom:4px}
+.floating .profile-studio .people28 button{display:flex;gap:7px;align-items:center;padding:5px 13px 5px 5px;border-radius:26px;border:1px solid #ffffff10;white-space:nowrap;flex:none}
+.floating .profile-studio .people28 button[aria-pressed=true]{background:#403660;border-color:#b9a2ff80}
+.floating .people28 img{height:32px;width:32px;border-radius:50%;object-fit:cover}
+.floating .profile-studio .profile-sidebar-content .switch28{background:none;border:0;justify-content:space-between}
+.floating .profile-studio .profile-sidebar-content .steps28{flex-wrap:wrap}
+.floating .profile-studio .steps28 button{padding:0;border-radius:50%}
+.floating .auto28{color:#cbbaff}
+.floating .unnamed-review .profile-studio-body>aside .segments28 button{padding-inline:6px}
+.floating .unnamed-work>.segments28{align-self:flex-start;max-width:100%}
+.floating .profile-studio .unnamed-examples>div{display:flex;gap:6px;flex-wrap:wrap}
+.floating .profile-studio .unnamed-examples>div button{padding:0;overflow:hidden;border-radius:10px;width:48px;height:56px}
+.floating .unnamed-examples img{width:100%;height:100%;object-fit:cover}
+.choice-menu.chooser28{background:#1c1e29;color:#f5f4ff;border:1px solid #ffffff24;border-radius:17px;padding:6px;box-shadow:0 16px 54px #0008}
+.choice-menu.chooser28 [role=option]{border-radius:10px;min-height:35px;font-size:13px}
+.choice-menu.chooser28 [role=option]:is(.choice-active,[aria-selected=true]){background:#433964}
+.choice-menu.chooser28 input.choice-search{border-radius:11px;background:#11131d;padding:10px;color:white}
+@media(max-height:650px){
+ .floating .profile-studio .people28 input:not([type=checkbox]){width:145px}
+ .floating .unnamed-review .unnamed-work{overflow:auto}
+ .floating .unnamed-review .unnamed-work>.gallery-scroll{min-height:155px}
+ .floating .unnamed-review .unnamed-work>*{flex-shrink:0}
+}
+.desktop-shell.floating .app-layout.overlay28{grid-template-columns:minmax(0,1fr)}
+.floating .app-layout.overlay28>.inspector{
+ position:absolute;z-index:10;right:13px;top:66px;margin:0;
+ width:clamp(332px,25vw,390px);height:auto;max-height:calc(100% - 155px);
+ background:#171922fa;box-shadow:0 12px 48px #0008,0 1px 5px #0005;border:1px solid #ffffff30
+}
+.floating .overlay28 .inspector>:is(.hub28,.ai-tab){flex:0 1 auto;height:auto;min-height:0;overflow:auto}
+.floating .inspector .inspector-header{display:flex;flex-direction:row-reverse;gap:2px;top:14px;right:7px}
+.floating .inspector .inspector-header button{display:grid;place-items:center;width:26px;height:29px;padding:0;border-radius:20px}
+.floating .inspector .inspector-header button:hover,.floating .inspector .pin28[aria-pressed=true]{background:#494068}
+.floating.immersive .inspector .inspector-tabs{margin-right:65px}
+.floating.immersive .inspector .inspector-tabs button{font-size:12px;padding:0 3px;min-height:28px}
+.floating.immersive .inspector .inspector-tabs button:nth-child(2){flex:1.55}
+.floating.immersive .inspector .inspector-tabs button:last-child{flex:.55}
+.floating .overlay28 .hub28 header{position:static}
+.floating .action-popover{z-index:14}
+.floating.tools-open .overlay28>.inspector{visibility:hidden}
+.floating .overlay28 .inspector .hub28 .info-preview{height:clamp(125px,21vh,210px)}
+.floating .overlay28 .hub28 button.row28{min-height:42px}
+.floating .overlay28 .hub28 .inspector-rating{padding:7px 0}
+.floating .overlay28 .minimal-filters .segments28 button{flex:1 0 auto;padding-inline:9px}
+@media(max-height:680px){
+ .floating .app-layout.overlay28>.inspector{top:60px;max-height:calc(100% - 142px)}
+ .floating .overlay28 .hub28 button.row28{min-height:38px}
+}
